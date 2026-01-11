@@ -1,0 +1,49 @@
+Config {  overrideRedirect = False
+	, font = "DejaVu"
+	, bgColor = "#5f5f5f"
+	, fgColor = "#f8f8f2"
+	, position = Top 
+	, commands = [ Run Weather "KDYL"
+			[ "--template", "<weather> <tempC>C"
+			, "-L", "0"
+			, "-H", "25"
+			, "--low", "lightblue"
+			, "--normal", "#f8f8f2"
+			, "--high", "red" 
+			] 36000
+		     , Run Cpu
+			[ "-L", "3"
+			, "-H", "50"
+			, "--high", "red"
+			, "--normal", "green"
+			] 10
+		     , Run Alsa "default" "Master"
+			[ "--template", "Vol: <volumestatus>"
+			, "--suffix", "True"
+			, "--"
+			, "--on", ""
+			] 
+		     , Run Memory ["--template", "Mem: <usedratio>%"] 10
+		     , Run Swap [] 10
+		     , Run Date "%a %b %_d %Y <fc=#ffffff>%H:%M:%S</fc>" "date" 10
+		     , Run Battery
+			[ "--template", "Batt: <acstatus>"
+			, "--Low",  "10"		-- units: %
+			, "--High", "90"		-- units: %
+			, "--low",  "lightred"
+			, "--normal", "yellow"
+			, "--high", "lightgreen"
+			, "--"	-- battery specific options
+				-- discharging status
+			, "-o", "<left>% (<timeleft>)"
+				-- AC "on" status
+			, "-O", "<fc=yellow>Charging</fc>"
+				-- charged status
+			, "-i", "<fc=lightgreen>Charged</fc>"
+			] 50
+		     , Run XMonadLog
+		     ]
+	, sepChar  = "%"
+	, alignSep = "}{"
+	, template = "%XMonadLog% }{ %alsa:default:Master% | %cpu% | %memory% * %swap% | Temp:%KDYL% | %battery% | %date% "
+	}

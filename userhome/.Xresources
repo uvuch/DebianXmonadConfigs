@@ -1,0 +1,8 @@
+xterm*faceName: DejaVu
+xterm*faceSize: 14
+xterm*Background: black
+xterm*Foreground: cyan
+xterm*selectToClipboard: true
+xterm*VT100*translations: #override \n\
+	Ctrl Shift <Key>V: insert-selection(CLIPBOARD) \n\
+	Ctrl Shift <Key>C: select-end(CLIPBOARD)
